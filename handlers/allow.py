@@ -26,7 +26,7 @@ router = Router(name="allow")
 def register_allow_handler(router_: Router, config: Config) -> None:
     """chat_id белгілі болғаннан кейін нақты хэндлерді тіркейміз."""
 
-    @router_.message(Command("allow"), F.chat.id == config.channel_id)
+    @router_.message(Command("allow"))
     async def handle_allow(message: Message, bot: Bot, db: Database) -> None:
         # 1. Команда тек Reply ретінде қолданылуы керек
         if message.reply_to_message is None:
